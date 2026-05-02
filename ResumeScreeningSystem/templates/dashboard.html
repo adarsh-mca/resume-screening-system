@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- STATS -->
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="stat shadow-soft text-center">
+            <h6 class="text-muted">Total Resumes</h6>
+            <h2>{{ count }}</h2>
+        </div>
+    </div>
+</div>
+
+<!-- UPLOAD CARD -->
+<div class="glass shadow-soft p-4">
+
+    <h4 class="mb-4">
+        <i class="bi bi-upload"></i> Upload Resume
+    </h4>
+
+    <!-- FORM -->
+    <form action="/upload" method="POST" enctype="multipart/form-data">
+
+        <!-- JOB ROLE -->
+        <div class="mb-3">
+            <label class="form-label">
+                <i class="bi bi-briefcase"></i> Select Job Role
+            </label>
+
+            <select name="job_desc" class="form-select" required>
+                <option value="">-- Select Job Role --</option>
+
+                <option value="python developer django flask api machine learning">Python Developer</option>
+                <option value="java developer spring boot microservices backend">Java Developer</option>
+                <option value="frontend developer html css javascript react ui ux">Frontend Developer</option>
+                <option value="backend developer node js express api database">Backend Developer</option>
+                <option value="full stack developer mern stack react node mongodb">Full Stack Developer</option>
+                <option value="data analyst python pandas excel sql visualization">Data Analyst</option>
+                <option value="machine learning ai deep learning tensorflow nlp">Machine Learning Engineer</option>
+                <option value="data scientist python statistics machine learning ai">Data Scientist</option>
+                <option value="android developer java kotlin mobile app development">Android Developer</option>
+                <option value="ios developer swift objective c mobile app development">iOS Developer</option>
+                <option value="software tester manual testing automation selenium">Software Tester</option>
+                <option value="devops engineer aws docker kubernetes ci cd">DevOps Engineer</option>
+                <option value="cloud engineer aws azure cloud computing infrastructure">Cloud Engineer</option>
+                <option value="cyber security ethical hacking network security">Cyber Security Analyst</option>
+                <option value="database administrator sql oracle mysql database">Database Administrator</option>
+                <option value="ui ux designer figma adobe xd user experience design">UI/UX Designer</option>
+                <option value="blockchain developer ethereum smart contracts web3">Blockchain Developer</option>
+                <option value="game developer unity unreal engine c sharp gaming">Game Developer</option>
+                <option value="embedded systems iot microcontroller hardware programming">Embedded Engineer</option>
+                <option value="network engineer routing switching networking cisco">Network Engineer</option>
+            </select>
+        </div>
+
+        <!-- FILE UPLOAD -->
+        <div class="mb-3">
+            <label class="form-label">
+                <i class="bi bi-file-earmark-arrow-up"></i> Upload Resume (PDF)
+            </label>
+            <input type="file" name="resumes" class="form-control" multiple required>
+        </div>
+
+        <!-- SUBMIT -->
+        <button type="submit" class="btn btn-primary w-100">
+            <i class="bi bi-graph-up"></i> Analyze Resumes
+        </button>
+
+    </form>
+
+</div>
+
+<!-- ADMIN BUTTON (OPTIONAL CLEAN PLACEMENT) -->
+<div class="text-end mt-4">
+    <a href="{{ url_for('admin') }}" class="btn btn-outline-light">
+        <i class="bi bi-shield-lock"></i> Admin Panel
+    </a>
+</div>
+
+{% endblock %}
